@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>1080-Day Multiplanetary Calendar</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #0a0d17;
+      color: white;
+    }
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .calendar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .month {
+      background: #1c2130;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 10px;
+      flex: 1 0 calc(16.6% - 20px);
+      min-width: 220px;
+    }
+    .month h3 {
+      margin-top: 0;
+      font-size: 18px;
+      text-align: center;
+      color: #61dafb;
+    }
+    .days {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
+    }
+    .day {
+      background: #2e354d;
+      text-align: center;
+      padding: 5px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .day:hover {
+      background: #3e6cf5;
+    }
+  </style>
+</head>
+<body>
+  <div class="toggle-container">
+    <label for="calendarMode">Toggle Calendar Mode: </label>
+    <select id="calendarMode" onchange="renderCalendar()">
+      <option value="simulonic">Simulonic</option>
+      <option value="gregorian">Gregorian</option>
+      <option value="astral">Astral</option>
+    </select>
+  </div>
+
+  <div id="calendar" class="calendar"></div>
+
+  <script>
+    const simulonicMonths = [
+      'Mukherjee', 'January', 'Zhengyue', 'Kocharyan', 'February', 'Eryue', 'Martin', 'March', 'Sanyue', 'Bonaparte',
+      'April', 'Siyue', 'Yamanaka', 'May', 'WuYue', 'Roshan', 'June', 'Liuyue', 'Bachchan', 'July',
+      'Qiyue', 'Ceasar', 'August', 'Bayue', 'Derksen', 'September', 'Jiuyue', 'Rowe', 'October', 'Shiyue',
+      'Talwar', 'November', 'Dongyue', 'Shahani', 'December', 'Layue'
+    ];
+
+    const gregorianMonths = [
+      'January', 'February', 'March', 'April', 'May', 'June',
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+
+    const astralMonths = [
+      'Waxing', 'Waning', 'Half', 'Full', 'Quarter', 'Rise', 'Fall', 'Mons', 'San', 'Sahib',
+      'Centauri', 'Proxima', 'Simulon', 'Octyl', 'Coeternal', 'Apollo', 'Planck', 'Einstein', 'Schrodinger', 'Abushawish',
+      'Abdalla', 'Mikhel', 'Hoogenboezem', 'Poincare', 'Mendel', 'Albaos', 'Geibel', 'Greimel', 'Mars', 'Moon',
+      'Earth', 'Magellanic', 'Kepler', 'Hubble', 'Newton', 'Hadfield'
+    ];
+
+    function renderCalendar() {
+      const container = document.getElementById('calendar');
+      container.innerHTML = '';
+
+      const mode = document.getElementById('calendarMode').value;
+      let months = [];
+
+      if (mode === 'simulonic') months = simulonicMonths;
+      else if (mode === 'gregorian') months = gregorianMonths;
+      else if (mode === 'astral') months = astralMonths;
+
+      const daysPerMonth = Math.floor(1080 / months.length);
+
+      for (let i = 0; i < months.length; i++) {
+        const monthDiv = document.createElement('div');
+        monthDiv.className = 'month';
+
+        const header = document.createElement('h3');
+        header.textContent = months[i];
+        monthDiv.appendChild(header);
+
+        const daysDiv = document.createElement('div');
+        daysDiv.className = 'days';
+
+        for (let d = 1; d <= daysPerMonth; d++) {
+          const dayDiv = document.createElement('div');
+          dayDiv.className = 'day';
+          dayDiv.textContent = d;
+          dayDiv.title = `Day ${d} of ${months[i]}`;
+          dayDiv.onclick = () => alert(`Clicked Day ${d} of ${months[i]}`);
+          daysDiv.appendChild(dayDiv);
+        }
+
+        monthDiv.appendChild(daysDiv);
+        container.appendChild(monthDiv);
+      }
+    }
+
+    renderCalendar();
+  </script>
+</body>
+</html>
